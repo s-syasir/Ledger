@@ -6,33 +6,33 @@ database on the phone is the real data, mirrored (lossily) into a Joplin
 note (the existing "Inventory" list) via a small backend service
 ([`ledger-backend`](../../Web%20Dev/Ledger-backend), private repo).
 
-## Status
+## What it does
 
-Scaffold only - `flutter create` skeleton, package id `com.yasir.ledger`.
-Nothing built yet. Two things make this one different from Fork/Spine/Roam,
-both flagged up front so they don't get lost:
+- One flat, alphabetical list of everything in the house, each item with a
+  quantity and a `Room > Area > Container` breadcrumb
+- **Synonym-aware search**: each query word is expanded through a local
+  synonym dictionary (`lib/data/synonyms.dart`) before substring matching,
+  so "flashlight" finds a "Torch" and "cord" finds every cable and charger.
+  Multi-word queries narrow (AND)
+- Tap an item to rename it, change its quantity, attach a photo (stored in
+  Joplin) or delete it
+- Long-press to multi-select, then move or delete in bulk
+- Add item suggests existing rooms, then the areas in that room, then the
+  containers in that area
+- No local database: the Joplin note is the only source of truth, and every
+  read and write goes straight to `ledger-backend`. Optional biometric lock
 
-1. **The underlying inventory data needs actual organizing first** - the
-   existing "Inventory" note is a mess by the user's own admission. A
-   straight port of disorganized data into a nicer app doesn't fix that;
-   the note itself (categories, naming) needs cleanup as part of this,
-   not after.
-2. **Synonym-aware search is a real feature, not a nice-to-have.** Typing
-   a word related to an item (not just its literal name) should surface
-   it - e.g. searching "flashlight" should find something tagged/named
-   "torch." This needs actual design thought (a local synonym dictionary?
-   manually-tagged aliases per item? something else) before it's built -
-   it's not solved by copying Fork's plain substring-match search.
+## Screenshots
 
-Next steps, in order:
+Sample data, not a real inventory.
 
-1. Go through the existing Inventory note and figure out what
-   categories/structure it should actually have
-2. Decide the synonym-matching approach
-3. Design the local schema + Joplin note format
-4. Build `ledger-backend`'s note parsing/sync, mirroring `Fork-backend`'s
-   `placeNote.ts` pattern
-5. Build the Flutter app's data layer + UI
+| Inventory | Search "flashlight" | Search "cord" |
+|:-:|:-:|:-:|
+| <img src="docs/screenshots/01-inventory.png" width="240"> | <img src="docs/screenshots/02-search-flashlight.png" width="240"> | <img src="docs/screenshots/03-search-cord.png" width="240"> |
+
+| Edit item | Multi-select | Move items | Add item |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/screenshots/04-edit-item.png" width="200"> | <img src="docs/screenshots/05-multi-select.png" width="200"> | <img src="docs/screenshots/06-move-items.png" width="200"> | <img src="docs/screenshots/07-add-item.png" width="200"> |
 
 ## Build
 
